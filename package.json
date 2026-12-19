@@ -59,6 +59,7 @@
     "build": "node scripts/build.mjs",
     "typecheck": "node --check lib/index.js && node --check lib/tree.js && node --check lib/provider.js && node --check lib/assets.js",
     "test": "node scripts/smoke.mjs",
-    "banner": "node scripts/banner.mjs"
+    "banner": "node scripts/banner.mjs",
+    "prepare": "node scripts/build.mjs"
   }
 }
