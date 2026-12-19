@@ -26,10 +26,10 @@ One command, straight from the [latest release](https://github.com/damironn/dsh-
 
 ```bash
 dsh plugin --profile "$DSH_PROFILE" add \
-  https://github.com/damironn/dsh-antislop/releases/download/v4.2.0/dsh-antislop-4.2.0.tgz
+  https://github.com/damironn/dsh-antislop/releases/latest/download/dsh-antislop-4.2.0.tgz
 ```
 
-DSH reads a `.tgz` URL as a tarball, so there is no Git clone, no `prepare` script, and no build approval. This is the easiest thing to hand to someone else. The URL is version-pinned on purpose: `releases/latest/download/...` also works, but then the file changes under you.
+DSH reads a `.tgz` URL as a tarball, so there is no Git clone, no `prepare` script, and no build approval. This is the easiest thing to hand to someone else. The path uses `releases/latest/download/` but keeps the version in the file name, so the link follows the newest release while still naming what it downloads. Pin an exact version by swapping `latest` for the tag you want.
 
 Clone tarballs are **not** usable here. `https://github.com/damironn/dsh-antislop/archive/refs/tags/v4.2.0.tar.gz` unpacks with the package inside a `dsh-antislop-4.2.0/` folder and carries no `package.json` at the root, so DSH refuses it. Use the release asset.
 

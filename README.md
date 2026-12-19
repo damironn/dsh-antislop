@@ -37,7 +37,7 @@ Or from the [latest release](https://github.com/damironn/dsh-antislop/releases/l
 
 ```bash
 dsh plugin --profile "$DSH_PROFILE" add \
-  https://github.com/damironn/dsh-antislop/releases/download/v4.2.0/dsh-antislop-4.2.0.tgz
+  https://github.com/damironn/dsh-antislop/releases/latest/download/dsh-antislop-4.2.0.tgz
 ```
 
 Or straight from this repository, since the package lives at the root:
