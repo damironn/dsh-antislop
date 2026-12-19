@@ -17,13 +17,17 @@
     "lib/",
     "tree/",
     "locale/*.json",
-    "docs/",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    "docs/preview.png",
+    "docs/preview.zh.png",
     "assets/banner-light.png",
     "assets/banner-dark.png",
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CONTRIBUTING.md"
   ],
   "dsh": {
     "bundle": {

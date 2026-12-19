@@ -1,0 +1,98 @@
+# Install
+
+Three ways in. Pick the one that matches how you want updates.
+
+| Route | Command | Needs |
+|---|---|---|
+| **Tarball** (recommended) | `dsh plugin --profile <name> add /abs/path/dsh-antislop-4.2.0.tgz` | the file below |
+| **Repository** | `dsh plugin --profile <name> add https://github.com/damironn/dsh-antislop.git` | `git` and `pnpm` |
+| **Local checkout** | `dsh plugin --profile <name> add /abs/path/dsh-antislop` | a clone, for development |
+
+Desktop users can skip the terminal entirely: **Plugins** → **Add plugin** → paste the URL or pick the `.tgz`, then confirm.
+
+## 1. Tarball
+
+Download `dsh-antislop-4.2.0.tgz` from the [releases page](https://github.com/damironn/dsh-antislop/releases), then:
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" add "$HOME/Downloads/dsh-antislop-4.2.0.tgz"
+```
+
+The path must be absolute. This route never touches the network, never runs a Git clone, and needs no build script to be approved, so it is the safest one to hand to someone else.
+
+## 2. Repository
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" add https://github.com/damironn/dsh-antislop.git
+```
+
+pnpm clones the repository and runs its `prepare` script, which rebuilds `lib/assets.js` from `tree/`. Two things can get in the way:
+
+- **A blocked build script.** pnpm holds a Git install's `prepare` until you allow it. DSH prints the exact key to paste under `allowBuilds` in `<profile>/pnpm-workspace.yaml`; add it and re-run.
+- **`pnpm` missing.** DSH exits with `pnpm was not found`; install pnpm and put it on `PATH`.
+
+Pin a revision with the usual pnpm fragment if you want reproducible installs:
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" add "https://github.com/damironn/dsh-antislop.git#<commit-sha>"
+```
+
+## 3. Local checkout
+
+```bash
+git clone https://github.com/damironn/dsh-antislop.git
+dsh plugin --profile "$DSH_PROFILE" add "$PWD/dsh-antislop"
+```
+
+Use this while developing: the profile links the checkout, so edits under `lib/` show up after a restart without reinstalling.
+
+## After install
+
+1. Both plugins are on: `dsh-antislop` (the skill and the mode tool) and `dsh-antislop/tree` (the skills writer). Turn either off in **Plugins** if you do not want it.
+2. **Open a new session.** Skills load at session start, so the current one will not show `dsh-antislop` in its catalog.
+3. The skill loads by itself when a task touches UI, web pages, user-facing copy, or code comments.
+
+## Verify it works
+
+Start a new session and ask:
+
+> Build me a landing page hero.
+
+The agent should load the skill before writing anything, and end with the Delivery Gate report. If it writes a gradient hero with no mention of the gate, the skill did not load: check **Plugins** for the row and confirm it is enabled, then start another session.
+
+## Deeper skills (optional)
+
+The rulebook is one skill and needs nothing else. The six deeper skills live on disk, so a session can only load one once its folder exists:
+
+```text
+dsh-antislop_install_skills({})     // all six, into .dsh/skills of the current workspace
+```
+
+Ask the agent to run it, or call it yourself if your client exposes tools. Existing folders are kept unless you pass `overwrite: true`. Open a new session afterwards.
+
+## Update
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" remove dsh-antislop
+dsh plugin --profile "$DSH_PROFILE" add <the newer tarball or repository>
+```
+
+Your preference file (`~/.config/dsh-antislop/settings.json`) survives an update. Skills already written into a workspace stay where they are; re-run `dsh-antislop_install_skills` with `overwrite: true` to refresh them.
+
+## Remove
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" remove dsh-antislop
+```
+
+Removes the bundle and both plugins. It does not touch `.dsh/skills` folders you generated, or the preference file.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `pnpm was not found` | pnpm is not on `PATH` | install pnpm, reopen the shell |
+| A pending build script warning | pnpm blocks a Git install's `prepare` | add the printed key under `allowBuilds` |
+| The skill is not in the catalog | the session started before the install | open a new session |
+| `https://github.com/.../tree/main/...` fails to install | that is a web page, not a repository | use the `.git` URL or the tarball |
+| `dsh-antislop_install_skills` wrote nothing | folders already exist | pass `overwrite: true` |

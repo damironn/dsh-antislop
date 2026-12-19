@@ -26,8 +26,10 @@ Built and maintained by [@damironn](https://github.com/damironn). This repositor
 
 ## Install
 
+From a release tarball, with no Git clone and no build script to approve:
+
 ```bash
-dsh plugin --profile "$DSH_PROFILE" add /path/to/dsh-antislop
+dsh plugin --profile "$DSH_PROFILE" add "$HOME/Downloads/dsh-antislop-4.2.0.tgz"
 ```
 
 Or straight from this repository, since the package lives at the root:
@@ -36,7 +38,9 @@ Or straight from this repository, since the package lives at the root:
 dsh plugin --profile "$DSH_PROFILE" add https://github.com/damironn/dsh-antislop.git
 ```
 
-Desktop: **Plugins** → **Add plugin** → paste the repository URL, or pick a local checkout. Both plugins activate on install. Open a new session before the skill appears, because skills load at session start.
+Desktop: **Plugins** → **Add plugin** → paste the URL or pick the `.tgz`. Both plugins activate on install. Open a new session before the skill appears, because skills load at session start.
+
+Full routes, verification steps, update, removal, and a troubleshooting table: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## What lands where
 
@@ -110,6 +114,7 @@ lib/             Host plugins; lib/assets.js is generated from tree/
 assets/ docs/    banner, plugin-page metadata, preview image
 locale/          en + zh display strings
 scripts/         build.mjs, banner.mjs, smoke.mjs
+docs/            INSTALL.md plus the plugin page's detail document
 ```
 
 ## Development
@@ -128,6 +133,10 @@ Three notes that cost an afternoon if you rediscover them:
 - **No runtime dependencies.** The profile resolves this manifest, not this package, so `@deepseek-ai/schemastery` is not on its resolution path. Config is validated in plain JavaScript by `resolveConfig()`.
 - **`inject` must list every service used.** The core plugin needs `skills` and `tools`; omit either and activation fails on a missing property.
 - **The banner is generated.** Copy, palette, and chip labels live in `scripts/banner.mjs`; both themes come from one run, so they cannot drift apart.
+
+## Contributing
+
+Rule text lives in `tree/`, plugin code in `lib/`, and `lib/assets.js` is generated. Change `tree/`, run `npm run build && npm test`, commit both. Details and the rule-numbering rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
