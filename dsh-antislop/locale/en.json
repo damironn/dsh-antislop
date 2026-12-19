@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-antislop",
+    "description": "Anti-slop rules for DeepSeek Harness. Adds one skill with the 40-rule filter, the Delivery Gate, and the liveliness dials; writes six deeper skill folders into a skill root only when you ask; reads and saves the during/after preference. No network, no install script. Turn it off and the skill and tools disappear with it.",
+    "detail": "docs/DETAIL.md"
+  }
+}

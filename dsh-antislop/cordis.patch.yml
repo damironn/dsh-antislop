@@ -1,0 +1,24 @@
+# The dsh-antislop bundle patch
+#
+# One package, two Host plugins:
+#   dsh-antislop          registers the rulebook skill and reads the mode preference
+#   dsh-antislop/tree     writes the six deeper skill folders into a skill root when asked
+#
+# A default entry block here (not `insert`), so turning one plugin off in the
+# Plugins page sticks instead of being re-applied on the next boot.
+- id: dsh-antislop
+  name: dsh-antislop
+  config:
+    skillName: dsh-antislop
+    skillDescription: >-
+      Anti-slop rules for AI coding agents. Use before building, editing, or reviewing
+      UI, web pages, user-facing copy, or code comments: the 40-rule filter, the
+      Delivery Gate, and the liveliness dials that stop generic AI output.
+    registerSkill: true
+    settingsPath: ''
+
+- id: dsh-antislop-tree
+  name: dsh-antislop/tree
+  config:
+    defaultTarget: .dsh/skills
+    keepExisting: true

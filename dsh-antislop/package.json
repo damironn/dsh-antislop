@@ -1,0 +1,64 @@
+{
+  "name": "dsh-antislop",
+  "version": "4.2.0",
+  "description": "Anti-slop rules for DeepSeek Harness: one skill with the 40-rule filter, the Delivery Gate, and the liveliness dials, plus six deeper skills written on request.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": "./lib/index.js",
+    "./tree": "./lib/tree.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "lib/",
+    "tree/",
+    "locale/*.json",
+    "docs/",
+    "assets/banner-light.png",
+    "assets/banner-dark.png",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20.12.0",
+    "dsh": ">=0.2.0-rc.1 <0.3.0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "anti-slop",
+    "ui-rules",
+    "copy-rules",
+    "agent-skills"
+  ],
+  "author": {
+    "name": "damironn",
+    "url": "https://github.com/damironn"
+  },
+  "homepage": "https://github.com/damironn/dsh-antislop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/damironn/dsh-antislop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/damironn/dsh-antislop/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node --check lib/index.js && node --check lib/tree.js && node --check lib/provider.js && node --check lib/assets.js",
+    "test": "node scripts/smoke.mjs",
+    "banner": "node scripts/banner.mjs"
+  }
+}
