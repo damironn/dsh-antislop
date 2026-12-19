@@ -41,7 +41,7 @@ dsh plugin --profile "$DSH_PROFILE" add https://github.com/damironn/dsh-antislop
 
 Desktop: **Plugins** → **Add plugin** → paste the URL or pick the `.tgz`. Both plugins activate on install. Open a new session before the skill appears, because skills load at session start.
 
-Full routes, verification steps, update, removal, and a troubleshooting table: [docs/INSTALL.md](docs/INSTALL.md).
+Full routes, verification steps, update, removal, and a troubleshooting table: [docs/INSTALL.md](docs/INSTALL.md). Publishing to npm (`dsh plugin add dsh-antislop` with no URL) is prepared but not done; the steps are in [docs/PUBLISH.md](docs/PUBLISH.md).
 
 ## What lands where
 

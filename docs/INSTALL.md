@@ -4,12 +4,21 @@ Four ways in. Pick the one that matches how you want updates.
 
 | Route | Command | Needs |
 |---|---|---|
-| **Release URL** (recommended) | `dsh plugin --profile <name> add <release .tgz URL>` | nothing but the URL |
+| **npm** (when published) | `dsh plugin --profile <name> add dsh-antislop` | the registry |
+| **Release URL** (recommended today) | `dsh plugin --profile <name> add <release .tgz URL>` | nothing but the URL |
 | **Downloaded tarball** | `dsh plugin --profile <name> add /abs/path/dsh-antislop-4.2.0.tgz` | the file |
 | **Repository** | `dsh plugin --profile <name> add https://github.com/damironn/dsh-antislop.git` | `git` and `pnpm` |
 | **Local checkout** | `dsh plugin --profile <name> add /abs/path/dsh-antislop` | a clone, for development |
 
 Desktop users can skip the terminal entirely: **Plugins** → **Add plugin** → paste the URL or pick the `.tgz`, then confirm.
+
+## 0. npm, once the name is published
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" add dsh-antislop
+```
+
+The shortest form there is. It also reports the plugin's version in the Plugins page and gets the registry's compatibility check before install. Not available yet: follow [PUBLISH.md](PUBLISH.md) to publish, and this becomes the recommended route.
 
 ## 1. Release URL
 
