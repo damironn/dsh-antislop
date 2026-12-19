@@ -52,6 +52,18 @@ npm publish
 
 Bump `tree/VERSION` in the same commit so the skill folder and the package agree.
 
+## If a publish does not appear
+
+`npm publish` can land the version in npm's staging area instead of the registry. The symptom is `npm view <name>@<version>` returning 404 while the name resolves, and the registry listing a `0.0.0-stage` placeholder as `latest`.
+
+`npm stage list <name>` shows whether anything is staged. Publish the staged version with:
+
+```bash
+npm stage publish
+```
+
+Do not run `npm publish` again: the registry answers `409 Cannot publish over previously staged version`.
+
 ## Rollback
 
 npm refuses to republish an existing version, so a bad release is fixed by publishing a new one:
