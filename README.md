@@ -26,10 +26,11 @@ Built and maintained by [@damironn](https://github.com/damironn). This repositor
 
 ## Install
 
-From a release tarball, with no Git clone and no build script to approve:
+From the [latest release](https://github.com/damironn/dsh-antislop/releases/latest), with no Git clone and no build script to approve:
 
 ```bash
-dsh plugin --profile "$DSH_PROFILE" add "$HOME/Downloads/dsh-antislop-4.2.0.tgz"
+dsh plugin --profile "$DSH_PROFILE" add \
+  https://github.com/damironn/dsh-antislop/releases/download/v4.2.0/dsh-antislop-4.2.0.tgz
 ```
 
 Or straight from this repository, since the package lives at the root:

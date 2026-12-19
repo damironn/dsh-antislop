@@ -1,24 +1,38 @@
 # Install
 
-Three ways in. Pick the one that matches how you want updates.
+Four ways in. Pick the one that matches how you want updates.
 
 | Route | Command | Needs |
 |---|---|---|
-| **Tarball** (recommended) | `dsh plugin --profile <name> add /abs/path/dsh-antislop-4.2.0.tgz` | the file below |
+| **Release URL** (recommended) | `dsh plugin --profile <name> add <release .tgz URL>` | nothing but the URL |
+| **Downloaded tarball** | `dsh plugin --profile <name> add /abs/path/dsh-antislop-4.2.0.tgz` | the file |
 | **Repository** | `dsh plugin --profile <name> add https://github.com/damironn/dsh-antislop.git` | `git` and `pnpm` |
 | **Local checkout** | `dsh plugin --profile <name> add /abs/path/dsh-antislop` | a clone, for development |
 
 Desktop users can skip the terminal entirely: **Plugins** → **Add plugin** → paste the URL or pick the `.tgz`, then confirm.
 
-## 1. Tarball
+## 1. Release URL
 
-Download `dsh-antislop-4.2.0.tgz` from the [releases page](https://github.com/damironn/dsh-antislop/releases), then:
+One command, straight from the [latest release](https://github.com/damironn/dsh-antislop/releases/latest):
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" add \
+  https://github.com/damironn/dsh-antislop/releases/download/v4.2.0/dsh-antislop-4.2.0.tgz
+```
+
+DSH reads a `.tgz` URL as a tarball, so there is no Git clone, no `prepare` script, and no build approval. This is the easiest thing to hand to someone else. The URL is version-pinned on purpose: `releases/latest/download/...` also works, but then the file changes under you.
+
+Clone tarballs are **not** usable here. `https://github.com/damironn/dsh-antislop/archive/refs/tags/v4.2.0.tar.gz` unpacks with the package inside a `dsh-antislop-4.2.0/` folder and carries no `package.json` at the root, so DSH refuses it. Use the release asset.
+
+## 1b. Downloaded tarball
+
+If you downloaded `dsh-antislop-4.2.0.tgz` from the releases page first:
 
 ```bash
 dsh plugin --profile "$DSH_PROFILE" add "$HOME/Downloads/dsh-antislop-4.2.0.tgz"
 ```
 
-The path must be absolute. This route never touches the network, never runs a Git clone, and needs no build script to be approved, so it is the safest one to hand to someone else.
+The same file as route 1, without the network at install time. The path must be absolute.
 
 ## 2. Repository
 
@@ -74,8 +88,10 @@ Ask the agent to run it, or call it yourself if your client exposes tools. Exist
 
 ```bash
 dsh plugin --profile "$DSH_PROFILE" remove dsh-antislop
-dsh plugin --profile "$DSH_PROFILE" add <the newer tarball or repository>
+dsh plugin --profile "$DSH_PROFILE" add <the newer release URL or repository>
 ```
+
+A version-pinned URL keeps you on the release you installed, which is usually what you want. Point it at the new release URL to move.
 
 Your preference file (`~/.config/dsh-antislop/settings.json`) survives an update. Skills already written into a workspace stay where they are; re-run `dsh-antislop_install_skills` with `overwrite: true` to refresh them.
 
