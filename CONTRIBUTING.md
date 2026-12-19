@@ -19,7 +19,7 @@ npm test           # build, then the contract checks
 | `tree/core.md` | changing the rules themselves |
 | `tree/skills/<name>/` | changing a deeper skill |
 | `lib/index.js`, `lib/tree.js` | changing plugin behaviour or tool contracts |
-| `scripts/banner.mjs` | changing the banner copy or palette |
+| `assets/banner-*.png` | a new banner image; they are static artwork, edit the PNG |
 | `locale/*.json` | changing how the plugin describes itself in the Plugins page |
 | `lib/assets.js` | **never**; it is generated |
 

@@ -112,28 +112,26 @@ Both rows are plain entries in the bundle patch, so switching one off survives r
 ```
 tree/            source of truth: core.md, VERSION, skills/<name>/
 lib/             Host plugins; lib/assets.js is generated from tree/
-assets/ docs/    banner, plugin-page metadata, preview image
+assets/          banner-light.png, banner-dark.png
+docs/            INSTALL.md, PUBLISH.md, and the plugin page's detail document
 locale/          en + zh display strings
-scripts/         build.mjs, banner.mjs, smoke.mjs
-docs/            INSTALL.md plus the plugin page's detail document
+scripts/         build.mjs, smoke.mjs
 ```
 
 ## Development
 
 ```bash
 npm run build    # tree/ → lib/assets.js
-npm run banner   # re-render both banners from scripts/banner.mjs
 npm test         # build, then contract checks
 pnpm pack        # shareable tarball
 ```
 
 `tree/` is the source of truth; `lib/assets.js` is generated and must not be edited by hand. `npm test` also checks that every `references/...` link in a skill resolves to a file that actually ships, so a trimmed build cannot leave a dead pointer behind.
 
-Three notes that cost an afternoon if you rediscover them:
+Two notes that cost an afternoon if you rediscover them:
 
 - **No runtime dependencies.** The profile resolves this manifest, not this package, so `@deepseek-ai/schemastery` is not on its resolution path. Config is validated in plain JavaScript by `resolveConfig()`.
 - **`inject` must list every service used.** The core plugin needs `skills` and `tools`; omit either and activation fails on a missing property.
-- **The banner is generated.** Copy, palette, and chip labels live in `scripts/banner.mjs`; both themes come from one run, so they cannot drift apart.
 
 ## Contributing
 
