@@ -4,7 +4,6 @@
   "description": "Anti-slop rules for DeepSeek Harness: one skill with the 40-rule filter, the Delivery Gate, and the liveliness dials, plus six deeper skills written on request.",
   "type": "module",
   "license": "MIT",
-  "private": true,
   "exports": {
     ".": "./lib/index.js",
     "./tree": "./lib/tree.js",
@@ -64,5 +63,8 @@
     "typecheck": "node --check lib/index.js && node --check lib/tree.js && node --check lib/provider.js && node --check lib/assets.js",
     "test": "node scripts/smoke.mjs",
     "prepack": "node scripts/build.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

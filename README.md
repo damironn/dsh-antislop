@@ -6,6 +6,7 @@
   <img alt="DSH" src="https://img.shields.io/badge/DSH-0.2.0--rc.1%20…%200.3.0-171717?style=flat-square">
   <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520.12-171717?style=flat-square">
   <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-cf5a3a?style=flat-square">
+  <img alt="npm" src="https://img.shields.io/npm/v/dsh-antislop?style=flat-square&color=171717">
   <img alt="licence" src="https://img.shields.io/badge/licence-MIT-171717?style=flat-square">
 </p>
 
@@ -26,7 +27,13 @@ Built and maintained by [@damironn](https://github.com/damironn). This repositor
 
 ## Install
 
-From the [latest release](https://github.com/damironn/dsh-antislop/releases/latest), with no Git clone and no build script to approve:
+From npm:
+
+```bash
+dsh plugin --profile "$DSH_PROFILE" add dsh-antislop
+```
+
+Or from the [latest release](https://github.com/damironn/dsh-antislop/releases/latest), with no Git clone and no build script to approve:
 
 ```bash
 dsh plugin --profile "$DSH_PROFILE" add \
@@ -41,7 +48,7 @@ dsh plugin --profile "$DSH_PROFILE" add https://github.com/damironn/dsh-antislop
 
 Desktop: **Plugins** → **Add plugin** → paste the URL or pick the `.tgz`. Both plugins activate on install. Open a new session before the skill appears, because skills load at session start.
 
-Full routes, verification steps, update, removal, and a troubleshooting table: [docs/INSTALL.md](docs/INSTALL.md). Publishing to npm (`dsh plugin add dsh-antislop` with no URL) is prepared but not done; the steps are in [docs/PUBLISH.md](docs/PUBLISH.md).
+Full routes, verification steps, update, removal, and a troubleshooting table: [docs/INSTALL.md](docs/INSTALL.md). Publishing notes are in [docs/PUBLISH.md](docs/PUBLISH.md).
 
 ## What lands where
 
